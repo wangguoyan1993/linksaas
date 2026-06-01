@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade - LinkSaaS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0f; color: #e0e0e0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 32px; color: #fff; text-align: center; margin-bottom: 40px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .plan { background: #12121a; border: 1px solid #1e1e2a; border-radius: 12px; padding: 32px; text-align: center; }
+    .plan.current { border-color: #6366f1; }
+    .plan h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
+    .plan .price { font-size: 36px; font-weight: 700; color: #fff; margin: 16px 0; }
+    .plan .price span { font-size: 14px; color: #808090; }
+    .plan ul { list-style: none; margin: 24px 0; text-align: left; }
+    .plan li { padding: 6px 0; color: #a0a0b0; font-size: 14px; }
+    .plan li:before { content: '✓ '; color: #6366f1; }
+    .plan .btn { width: 100%; padding: 12px; border-radius: 8px; border: none; font-size: 15px; cursor: pointer; display: inline-block; text-align: center; }
+    .btn-primary { background: #6366f1; color: #fff; }
+    .btn-primary:hover { background: #5558e6; }
+    .btn-outline { border: 1px solid #333; color: #e0e0e0; background: transparent; }
+    .btn-outline:hover { border-color: #6366f1; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; background: #1a3d1a; color: #4ade80; margin-bottom: 12px; }
+    .back { text-align: center; margin-top: 32px; }
+    .back a { color: #6366f1; text-decoration: none; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: #1a3d1a; border: 1px solid #2d5a2d; color: #4ade80; padding: 12px 20px; border-radius: 8px; font-size: 13px; display: none; z-index: 200; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Choose Your Plan</h1>
+    <div class="plans">
+      <% plans.forEach(p => { %>
+      <div class="plan <%= user.plan === p.name ? 'current' : '' %>">
+        <% if (user.plan === p.name) { %><div class="badge">Current Plan</div><% } %>
+        <h3><%= p.name.charAt(0).toUpperCase() + p.name.slice(1) %></h3>
+        <div class="price">$<%= (p.price_monthly / 100).toFixed(0) %><span>/month</span></div>
+        <ul>
+          <li><%= p.max_links === 99999 ? 'Unlimited' : p.max_links %> links</li>
+          <li><%= p.max_clicks >= 999999 ? 'Unlimited' : p.max_clicks.toLocaleString() %> clicks/mo</li>
+          <li><%= p.api_access ? 'API access' : 'No API access' %></li>
+          <li><%= p.custom_slug ? 'Custom slugs' : 'Random slugs only' %></li>
+        </ul>
+        <% if (user.plan === p.name) { %>
+          <button class="btn btn-outline" disabled>Current Plan</button>
+        <% } else if (p.price_monthly === 0) { %>
+          <a href="/dashboard" class="btn btn-outline">Downgrade (Free)</a>
+        <% } else { %>
+          <button class="btn btn-primary" onclick="checkout('<%= p.name %>')">Subscribe</button>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+    <div class="back"><a href="/dashboard">← Back to Dashboard</a></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
+    async function checkout(plan) {
+      try {
+        const r = await fetch('/create-checkout-session', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({plan}) });
+        const d = await r.json();
+        if (d.url) window.location.href = d.url;
+        else toast(d.error || 'Error');
+      } catch { toast('Network error'); }
+    }
+  </script>
+</body>
+</html>

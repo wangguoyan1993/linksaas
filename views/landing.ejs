@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkSaaS - URL Shortener with Analytics</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .logo { font-size: 24px; font-weight: 700; color: #fff; }
+    .logo span { color: #6366f1; }
+    nav a { color: #a0a0b0; text-decoration: none; margin-left: 24px; font-size: 14px; }
+    nav a:hover { color: #fff; }
+    .btn { padding: 10px 24px; border-radius: 8px; border: none; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-primary { background: #6366f1; color: #fff; }
+    .btn-primary:hover { background: #5558e6; }
+    .btn-outline { border: 1px solid #333; color: #e0e0e0; background: transparent; }
+    .btn-outline:hover { border-color: #6366f1; color: #fff; }
+    .hero { text-align: center; padding: 100px 0 60px; }
+    .hero h1 { font-size: 52px; font-weight: 700; color: #fff; margin-bottom: 16px; line-height: 1.2; }
+    .hero h1 span { color: #6366f1; }
+    .hero p { font-size: 18px; color: #808090; max-width: 600px; margin: 0 auto 32px; }
+    .hero-form { display: flex; gap: 8px; max-width: 500px; margin: 0 auto; }
+    .hero-form input { flex: 1; padding: 14px 16px; border-radius: 8px; border: 1px solid #333; background: #14141f; color: #fff; font-size: 15px; outline: none; }
+    .hero-form input:focus { border-color: #6366f1; }
+    .features { padding: 80px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .feature { background: #12121a; border: 1px solid #1e1e2a; border-radius: 12px; padding: 32px; }
+    .feature h3 { color: #fff; margin-bottom: 12px; font-size: 18px; }
+    .feature p { color: #808090; font-size: 14px; }
+    .pricing { padding: 80px 0; text-align: center; }
+    .pricing h2 { font-size: 36px; color: #fff; margin-bottom: 48px; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .plan { background: #12121a; border: 1px solid #1e1e2a; border-radius: 12px; padding: 32px; text-align: left; }
+    .plan.featured { border-color: #6366f1; }
+    .plan h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
+    .plan .price { font-size: 36px; font-weight: 700; color: #fff; margin: 16px 0; }
+    .plan .price span { font-size: 14px; color: #808090; font-weight: 400; }
+    .plan ul { list-style: none; margin: 24px 0; }
+    .plan li { padding: 8px 0; color: #a0a0b0; font-size: 14px; }
+    .plan li:before { content: '✓ '; color: #6366f1; }
+    .plan .btn { width: 100%; text-align: center; margin-top: 16px; }
+    footer { text-align: center; padding: 40px 0; color: #505060; font-size: 13px; }
+    @media (max-width: 768px) {
+      .features, .plans { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      .hero-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">Link<span>SaaS</span></div>
+      <div>
+        <a href="/login">Sign in</a>
+        <a href="/register" class="btn btn-primary">Get Started</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Shorten Links.<br>Track Every <span>Click</span>.</h1>
+      <p>The professional URL shortener with real-time analytics, custom slugs, and a developer API. Trusted by marketers and developers worldwide.</p>
+      <form class="hero-form" action="/register" method="get">
+        <input type="email" placeholder="Enter your email" name="email" required>
+        <button class="btn btn-primary" type="submit">Start Free</button>
+      </form>
+    </section>
+
+    <section class="features">
+      <div class="feature"><h3>Real-time Analytics</h3><p>Track clicks, referrers, browsers, devices, and locations in real time. Know exactly who's clicking your links.</p></div>
+      <div class="feature"><h3>Custom Slugs</h3><p>Create branded, memorable short links with your own custom slugs instead of random strings.</p></div>
+      <div class="feature"><h3>Developer API</h3><p>Integrate with your tools and workflows via our REST API. Generate and manage links programmatically.</p></div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <h2>Simple, transparent pricing</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0<span>/month</span></div>
+          <ul>
+            <li>10 links</li>
+            <li>1,000 clicks/month</li>
+            <li>Basic analytics</li>
+            <li>Random slugs only</li>
+          </ul>
+          <a href="/register" class="btn btn-outline">Get Started</a>
+        </div>
+        <div class="plan featured">
+          <h3>Pro</h3>
+          <div class="price">$9<span>/month</span></div>
+          <ul>
+            <li>500 links</li>
+            <li>50,000 clicks/month</li>
+            <li>Full analytics dashboard</li>
+            <li>Custom slugs</li>
+            <li>API access</li>
+          </ul>
+          <a href="/register" class="btn btn-primary">Start Free Trial</a>
+        </div>
+        <div class="plan">
+          <h3>Business</h3>
+          <div class="price">$29<span>/month</span></div>
+          <ul>
+            <li>Unlimited links</li>
+            <li>Unlimited clicks</li>
+            <li>Everything in Pro</li>
+            <li>Priority support</li>
+            <li>Team access</li>
+          </ul>
+          <a href="/register" class="btn btn-outline">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <footer><p>LinkSaaS &mdash; Professional URL Shortener. &copy; 2026</p></footer>
+  </div>
+</body>
+</html>
